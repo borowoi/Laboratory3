@@ -5,6 +5,7 @@ HotDog.class
 HotDogVariant.class
 Bun.class
 HotDog$1.class
+ComponentRepository.class
 Order.class
 Sauce.class
 Component.class
