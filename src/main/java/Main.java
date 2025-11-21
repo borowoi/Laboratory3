@@ -1,8 +1,7 @@
-import java.util.List;
+import javax.swing.*;
 
 /**
- * Демонстрационное консольное приложение для учета покупок хот-догов
- * Рефакторинг: добавлена демонстрация работы с репозиторием компонентов
+ * Главный класс приложения с выбором режима запуска
  */
 public class Main {
     /**
@@ -10,6 +9,15 @@ public class Main {
      * @param args аргументы командной строки
      */
     public static void main(String[] args) {
+        // Если есть аргументы командной строки, запускаем консольную версию
+        if (args.length > 0 && args[0].equals("--console")) {
+            runConsoleVersion();
+        } else {
+            runGUIversion();
+        }
+    }
+
+    private static void runConsoleVersion() {
         HotDogShop shop = new HotDogShop();
 
         System.out.println("=== Uchet pokupok hot-dogov ===\n");
@@ -54,7 +62,7 @@ public class Main {
 
         // Дополнительная информация
         System.out.println("\n5. Detalizaciya zakazov:");
-        List<Order> orders = shop.getOrders();
+        java.util.List<Order> orders = shop.getOrders();
         for (int i = 0; i < orders.size(); i++) {
             Order order = orders.get(i);
             System.out.printf("Zakaz #%d: %.2f rub. (%s)%n", 
@@ -65,16 +73,28 @@ public class Main {
 
         // Демонстрация поиска компонентов по типу
         System.out.println("\n6. Komponenty po tipam:");
-        List<Component> buns = shop.findComponentsByType(Bun.class);
+        java.util.List<Component> buns = shop.findComponentsByType(Bun.class);
         System.out.println("Bulki (" + buns.size() + "):");
         buns.forEach(bun -> System.out.println("  " + bun));
 
-        List<Component> sausages = shop.findComponentsByType(Sausage.class);
+        java.util.List<Component> sausages = shop.findComponentsByType(Sausage.class);
         System.out.println("Sosiski (" + sausages.size() + "):");
         sausages.forEach(sausage -> System.out.println("  " + sausage));
 
-        List<Component> sauces = shop.findComponentsByType(Sauce.class);
+        java.util.List<Component> sauces = shop.findComponentsByType(Sauce.class);
         System.out.println("Sousy (" + sauces.size() + "):");
         sauces.forEach(sauce -> System.out.println("  " + sauce));
+    }
+
+    private static void runGUIversion() {
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        SwingUtilities.invokeLater(() -> {
+            new HotDogShopGUI().setVisible(true);
+        });
     }
 }
